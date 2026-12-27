@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<!--
+  index.html = LE CONTENU du portfolio (textes, titres, liens).
+  L'apparence est dans style.css, les actions sont dans script.js.
+  Un texte placé entre ces signes est un commentaire : le visiteur ne le voit
+  pas sur la page, mais il reste lisible dans le code. N'y mettez rien de privé.
+-->
+<html lang="fr">
+
+<!-- ========== HEAD : informations pour le navigateur et Google ========== -->
+<head>
+  <meta charset="utf-8">                                                  <!-- affiche correctement les accents -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">    <!-- adapte la page aux téléphones -->
+  <title>Pape Made Ndour | Étudiant en Systèmes, Réseaux et Télécommunications</title>
+  <meta name="description" content="Portfolio de Pape Made Ndour, étudiant en Licence 2 Systèmes, Réseaux et Télécommunications à l'ESP de Dakar, certifié HCIA-Datacom.">
+
+  <!-- Petite icône de l'onglet, dessinée directement ici -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2314213a'/><circle cx='10' cy='22' r='4' fill='%23ff8a3d'/><circle cx='22' cy='22' r='4' fill='%236ea8ff'/><circle cx='16' cy='9' r='4' fill='white'/></svg>">
+
+  <!-- Police de caractères fournie par Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
+
+  <!-- Relie les deux autres fichiers -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<!-- ========== BODY : tout ce que le visiteur voit ========== -->
+<body>
+
+  <!-- ===== MENU : href="#projets" mène à la section qui porte id="projets" ===== -->
+  <header class="menu">
+    <a class="menu-nom" href="#accueil">Pape Made Ndour</a>
+    <nav aria-label="Menu principal">
+      <a href="#parcours">Parcours</a>
+      <a href="#competences">Compétences</a>
+      <a href="#projets">Projets</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== ACCUEIL ===== -->
+    <section class="accueil" id="accueil">
+      <div class="accueil-texte">
+
+        <!-- PHOTO : placez photo.jpg à côté de ce fichier, elle s'affichera seule.
+             Tant qu'elle n'existe pas, les initiales PN restent visibles. -->
+        <div class="photo">
+          <span aria-hidden="true">PN</span>
+          <img src="photo.jpg" alt="Portrait de Pape Made Ndour" onerror="this.remove()">
+        </div>
+
+        <h1>Je configure des réseaux, je cherche pourquoi ils tombent en panne et je les repares.</h1>
+        <p class="intro">
+          Je suis étudiant en Licence 2 Systèmes, Réseaux et Télécommunications
+          à l'École Supérieure Polytechnique de Dakar, certifié Huawei HCIA-Datacom.
+        </p>
+        <div class="boutons">
+          <a class="bouton" href="#projets">Voir mes projets</a>
+          <a class="bouton bouton-clair" href="#contact">Me contacter</a>
+        </div>
+      </div>
+
+      <!-- DÉMONSTRATION : un schéma de routage inter-VLAN, animé par script.js -->
+      <figure class="demo">
+        <svg viewBox="0 0 440 370" role="img" aria-label="Schéma : deux PC, dans les VLAN 10 et 20, reliés à un switch, lui-même relié à un routeur.">
+          <!-- Les câbles -->
+          <g fill="none" stroke-width="4">
+            <path class="cable10" d="M215 60 V175 L95 300"/>
+            <path class="cable20" d="M225 60 V175 L345 300"/>
+          </g>
+          <!-- Les équipements -->
+          <g class="appareil"><circle cx="220" cy="50" r="33"/><text x="220" y="56">R1</text></g>
+          <g class="appareil"><rect x="165" y="152" width="110" height="46" rx="8"/><text x="220" y="181">Switch</text></g>
+          <g class="appareil pc10"><rect x="50" y="277" width="90" height="46" rx="8"/><text x="95" y="306">PC1</text></g>
+          <g class="appareil pc20"><rect x="300" y="277" width="90" height="46" rx="8"/><text x="345" y="306">PC2</text></g>
+          <!-- Les légendes -->
+          <g class="legende"><text x="272" y="47">Routeur</text><text x="272" y="68">(passerelle)</text><text x="238" y="120">Trunk 802.1Q</text><text x="95" y="350" text-anchor="middle">VLAN 10</text><text x="345" y="350" text-anchor="middle">VLAN 20</text></g>
+          <!-- Le paquet qui se déplace -->
+          <circle id="paquet" r="11"/>
+        </svg>
+        <figcaption>
+          <p id="message" role="status">PC1 veut joindre PC2, mais ils sont dans deux VLAN différents.</p>
+          <div class="demo-actions">
+            <button class="bouton" id="envoyer" type="button">Envoyer un paquet</button>
+            <label><input type="checkbox" id="acl"> Bloquer avec une ACL</label>
+          </div>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== PARCOURS : un <li> = une ligne. Le plus récent en premier. ===== -->
+    <section id="parcours">
+      <h2>Parcours</h2>
+
+      <h3>Expérience</h3>
+      <ul class="lignes">
+        <li>
+          <span class="date">3 mois</span>
+          <div>
+            <h4>Stage à la Sonatel</h4>
+            <p>Attestation de stage obtenue.</p>
+            <!-- À COMPLÉTER : remplacez « 3 mois » par les dates, puis ajoutez
+                 un paragraphe <p> avec votre service et vos missions. -->
+          </div>
+        </li>
+      </ul>
+
+      <h3>Formation et certification</h3>
+      <ul class="lignes">
+        <li>
+          <span class="date">2026-2027</span>
+          <div>
+            <h4>Licence 2 Systèmes, Réseaux et Télécommunications</h4>
+            <p>École Supérieure Polytechnique de Dakar (ESP/UCAD), en cours.</p>
+          </div>
+        </li>
+        <li>
+          <span class="date">2025-2026</span>
+          <div>
+            <h4>Certificat Huawei HCIA-Datacom V1</h4>
+            <p>Bases des réseaux d'entreprise : commutation, routage et sécurité.</p>
+          </div>
+        </li>
+        <li>
+          <span class="date">2025-2026</span>
+          <div>
+            <h4>Licence 1 Systèmes, Réseaux et Télécommunications</h4>
+            <p>École Supérieure Polytechnique de Dakar (ESP/UCAD).</p>
+          </div>
+        </li>
+        <li>
+          <span class="date">2024-2025</span>
+          <div>
+            <h4>Baccalauréat scientifique, série S2</h4>
+            <p>Lycée Mixte de Kahone.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== COMPÉTENCES : <dt> = le domaine, <dd> = le détail ===== -->
+    <section id="competences">
+      <h2>Compétences</h2>
+      <dl class="competences">
+        <div><dt>Réseaux</dt><dd>VLAN et routage inter-VLAN, Router-on-a-Stick, OSPF, ACL, adressage IP et subnetting, Eth-Trunk/LACP, sur Cisco et Huawei VRP</dd></div>
+        <div><dt>Systèmes</dt><dd>Linux (utilisateurs, permissions, SSH, processus, ligne de commande), Windows</dd></div>
+        <div><dt>Télécoms</dt><dd>VoIP avec Asterisk (SIP/PJSIP), Cisco CME, transmission numérique (échantillonnage, MIC/PCM, multiplexage TDM)</dd></div>
+        <div><dt>Cybersécurité</dt><dd>Bases du test d'intrusion avec Nmap, méthodologie CTF sur TryHackMe</dd></div>
+        <div><dt>Outils</dt><dd>Cisco Packet Tracer, eNSP, VMware, VirtualBox, Word, Excel, PowerPoint, Outlook</dd></div>
+        <div><dt>Code et données</dt><dd>Langage C, MySQL</dd></div>
+      </dl>
+
+      <!-- À VÉRIFIER : ces notions ne viennent pas du CV. Supprimez celles que
+           vous n'étudiez pas : on peut vous interroger dessus en entretien. -->
+      <h3>En cours d'apprentissage</h3>
+      <ul class="etiquettes">
+        <li>Analyse de trames avec Wireshark</li>
+        <li>Services DHCP et DNS</li>
+        <li>IPv6</li>
+        <li>Scripts Bash et Python</li>
+        <li>Git et GitHub</li>
+        <li>HTML et CSS</li>
+      </ul>
+
+      <h3>Langues</h3>
+      <p>Français (très bon niveau), anglais (bon niveau, lu et écrit), wolof (lu, écrit et parlé), sérère (langue maternelle).</p>
+    </section>
+
+    <!-- ===== PROJETS : pour en ajouter un, copiez un bloc <article> entier ===== -->
+    <section id="projets">
+      <h2>Projets et travaux pratiques</h2>
+      <div class="projets">
+
+        <article>
+          <h3>Réseau d'entreprise segmenté et sécurisé</h3>
+          <p>Configuration d'un réseau d'entreprise sur simulateur : séparation des services en VLAN, routage entre eux et filtrage du trafic par ACL.</p>
+          <p class="outils">Cisco Packet Tracer, eNSP, VLAN, routage, ACL</p>
+        </article>
+
+        <article>
+          <h3>Serveur de téléphonie VoIP Asterisk</h3>
+          <p>Déploiement d'un serveur Asterisk sous Linux, création des extensions SIP, puis dépannage et résolution des incidents rencontrés.</p>
+          <p class="outils">Linux, Asterisk, SIP/PJSIP</p>
+        </article>
+
+        <article>
+          <h3>Téléphonie IP avec Cisco CME</h3>
+          <p>Mise en place d'une solution où le routeur Cisco gère lui-même les téléphones IP, grâce à CallManager Express.</p>
+          <p class="outils">Cisco CME, téléphonie IP</p>
+        </article>
+
+        <article>
+          <h3>Administration d'un système Linux</h3>
+          <p>Gestion des droits d'accès, filtrage de fichiers et supervision des processus en ligne de commande.</p>
+          <p class="outils">Linux, permissions, processus</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section class="contact" id="contact">
+      <h2>Contact</h2>
+      <p>Un stage, un projet ou une question sur les réseaux ? Écrivez-moi.</p>
+      <p><a class="email" href="mailto:papemade620@gmail.com">papemade620@gmail.com</a></p>
+      <!-- GITHUB : mettez votre nom d'utilisateur à la place de VOTRE-NOM,
+           puis supprimez la ligne qui ouvre et celle qui ferme le commentaire ci-dessous. -->
+      <p><a href="https://github.com/Ghost07-Ndour">Mon profil GitHub</a></p>
+    </section>
+
+  </main>
+
+  <footer>Pape Made Ndour, Dakar, Sénégal</footer>
+</body>
+</html>
