@@ -1,0 +1,154 @@
+/* ==========================================================
+   style.css = L'APPARENCE du portfolio
+   Une règle CSS se lit ainsi :
+     sélecteur { propriété: valeur; }
+   h2 { ... }      vise toutes les balises <h2>
+   .bouton { ... } vise les éléments avec class="bouton"
+   #paquet { ... } vise l'élément avec id="paquet"
+   ========================================================== */
+
+/* ---------- 1. LES COULEURS : changez-les ici, tout le site suit ---------- */
+:root {
+  --fond: #f2f5fa;
+  --blanc: #ffffff;
+  --encre: #14213a;      /* textes et boutons */
+  --gris: #51607a;       /* textes secondaires */
+  --trait: #d3dbe8;
+  --vlan10: #c2500c;     /* orange */
+  --vlan20: #1c5fc4;     /* bleu */
+}
+
+/* ---------- 2. RÉGLAGES GÉNÉRAUX ---------- */
+* { box-sizing: border-box; }                /* les marges internes restent dans la largeur */
+
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }  /* défilement doux vers les sections */
+
+body {
+  margin: 0;
+  background: var(--fond);                   /* var() réutilise une couleur du haut */
+  color: var(--encre);
+  font-family: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 { line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 800; letter-spacing: -0.02em; margin: 24px 0 16px; }
+h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.015em; margin: 0 0 24px; }
+h3 { font-size: 1.25rem; margin: 40px 0 12px; }
+h4 { font-size: 1.08rem; margin: 0; }
+p { max-width: 65ch; }                       /* des lignes courtes se lisent mieux */
+a { color: var(--vlan20); }
+:focus-visible { outline: 3px solid var(--vlan10); outline-offset: 3px; }  /* repère pour la navigation au clavier */
+
+/* Chaque section est centrée, avec une largeur maximale */
+section { max-width: 1120px; margin: 0 auto; padding: 72px 24px; }
+
+/* ---------- 3. LE MENU ---------- */
+.menu {
+  position: sticky; top: 0; z-index: 10;     /* reste visible quand on descend */
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px;
+  padding: 14px max(24px, calc((100% - 1072px) / 2));
+  background: var(--blanc);
+  border-bottom: 1px solid var(--trait);
+}
+.menu a { color: var(--encre); text-decoration: none; padding: 4px 0; }
+.menu a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.menu-nom { font-weight: 800; }
+.menu nav { display: flex; gap: 24px; }
+
+/* ---------- 4. L'ACCUEIL ---------- */
+.accueil {
+  display: grid;                             /* deux colonnes côte à côte */
+  grid-template-columns: 1.05fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+.intro { font-size: 1.15rem; color: var(--gris); margin: 0; }
+
+.photo {
+  position: relative; overflow: hidden;
+  width: 116px; height: 116px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--encre); color: var(--blanc);
+  font-size: 2.1rem; font-weight: 800;
+}
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.boutons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.bouton {
+  display: inline-block; padding: 11px 20px;
+  border: 2px solid var(--encre); border-radius: 8px;
+  background: var(--encre); color: var(--blanc);
+  font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.bouton:hover { background: #263a61; }
+.bouton:disabled { opacity: .55; cursor: default; }
+.bouton-clair { background: transparent; color: var(--encre); }
+.bouton-clair:hover { background: var(--blanc); }
+
+/* ---------- 5. LE SCHÉMA RÉSEAU ANIMÉ ---------- */
+.demo { margin: 0; padding: 24px; background: var(--blanc); border: 1px solid var(--trait); border-radius: 14px; }
+.demo svg { display: block; width: 100%; height: auto; }
+.cable10 { stroke: var(--vlan10); }
+.cable20 { stroke: var(--vlan20); }
+.appareil circle, .appareil rect { fill: var(--encre); }
+.appareil.pc10 rect { fill: var(--vlan10); }
+.appareil.pc20 rect { fill: var(--vlan20); }
+.appareil text { fill: white; font-size: 17px; font-weight: 600; text-anchor: middle; }
+.legende text { fill: var(--gris); font-size: 16px; }
+#paquet {
+  fill: #ffd23f; stroke: var(--encre); stroke-width: 3; opacity: 0;
+  transform: translate(95px, 300px);
+  transition: transform .8s ease-in-out, opacity .2s;   /* rend le déplacement progressif */
+}
+#paquet.visible { opacity: 1; }
+#paquet.rejete { fill: #d11f2f; }
+#message { min-height: 4.8em; margin: 12px 0; }
+.demo-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.demo-actions label { cursor: pointer; }
+.demo-actions input { width: 18px; height: 18px; vertical-align: -3px; accent-color: var(--encre); }
+
+/* ---------- 6. LE PARCOURS ---------- */
+.lignes { list-style: none; margin: 0; padding: 0; }
+.lignes li { display: grid; grid-template-columns: 130px 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid var(--trait); }
+.lignes p { margin: 4px 0 0; color: var(--gris); }
+.date { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---------- 7. LES COMPÉTENCES ---------- */
+.competences { margin: 0; }
+.competences div { display: grid; grid-template-columns: 190px 1fr; gap: 24px; padding: 16px 0; border-top: 1px solid var(--trait); }
+.competences dt { font-weight: 800; }
+.competences dd { margin: 0; max-width: 65ch; }
+.etiquettes { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; margin: 0; padding: 0; }
+.etiquettes li { padding: 6px 14px; background: var(--blanc); border: 1px dashed var(--gris); border-radius: 6px; }
+
+/* ---------- 8. LES PROJETS ---------- */
+.projets { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.projets article { display: flex; flex-direction: column; padding: 28px; background: var(--blanc); border: 1px solid var(--trait); border-radius: 14px; }
+.projets h3 { margin: 0; }
+.projets p { margin: 12px 0 0; }
+.projets .outils { margin-top: auto; padding-top: 18px; color: var(--gris); font-size: .95rem; }
+
+/* ---------- 9. LE CONTACT ET LE BAS DE PAGE ---------- */
+.contact p { margin: 0 0 12px; }
+.email { font-size: clamp(1.2rem, 4.5vw, 2rem); font-weight: 800; overflow-wrap: anywhere; }
+footer { padding: 28px 24px; border-top: 1px solid var(--trait); color: var(--gris); text-align: center; }
+
+/* ---------- 10. ADAPTATION AUX PETITS ÉCRANS ----------
+   Ces règles s'appliquent seulement si l'écran fait 800 pixels ou moins. */
+@media (max-width: 800px) {
+  section { padding: 48px 20px; }
+  .menu { position: static; padding: 12px 20px; }
+  .menu nav { width: 100%; gap: 0; justify-content: space-between; font-size: 1rem; }
+  .accueil, .projets { grid-template-columns: minmax(0, 1fr); }
+  .accueil { gap: 36px; }
+  .demo { padding: 16px; }
+  .lignes li, .competences div { grid-template-columns: 1fr; gap: 4px; }
+}
+
+/* Respecte les visiteurs qui désactivent les animations sur leur appareil */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #paquet { transition: none; }
+}
