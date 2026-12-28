@@ -22,9 +22,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap">
 
-  <!-- Relie les deux autres fichiers -->
+  <!-- Relie les autres fichiers -->
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <script src="langue.js" defer></script>      <!-- français / anglais, à garder en premier -->
+  <script src="script.js" defer></script>      <!-- le schéma animé -->
+  <script src="terminal.js" defer></script>    <!-- le terminal interactif -->
 </head>
 
 <!-- ========== BODY : tout ce que le visiteur voit ========== -->
@@ -34,11 +36,17 @@
   <header class="menu">
     <a class="menu-nom" href="#accueil">Pape Made Ndour</a>
     <nav aria-label="Menu principal">
-      <a href="#parcours">Parcours</a>
-      <a href="#competences">Compétences</a>
-      <a href="#projets">Projets</a>
+      <a href="#parcours" data-en="Background">Parcours</a>
+      <a href="#competences" data-en="Skills">Compétences</a>
+      <a href="#projets" data-en="Projects">Projets</a>
+      <a href="#terminal">Terminal</a>
       <a href="#contact">Contact</a>
     </nav>
+    <!-- LANGUE : chaque texte français porte sa traduction dans data-en -->
+    <div class="langues" role="group" aria-label="Langue / Language">
+      <button type="button" data-langue="fr" aria-pressed="true" title="Français">FR</button>
+      <button type="button" data-langue="en" aria-pressed="false" title="English">EN</button>
+    </div>
   </header>
 
   <main>
@@ -54,14 +62,14 @@
           <img src="photo.jpg" alt="Portrait de Pape Made Ndour" onerror="this.remove()">
         </div>
 
-        <h1>Je configure des réseaux, je cherche pourquoi ils tombent en panne et je les répare.</h1>
-        <p class="intro">
+        <h1 data-en="I configure networks, find out why they fail, and fix them.">Je configure des réseaux, je cherche pourquoi ils tombent en panne et je les répare.</h1>
+        <p class="intro" data-en="I am a second-year undergraduate in Systems, Networks and Telecommunications at École Supérieure Polytechnique de Dakar, and I am Huawei HCIA-Datacom certified.">
           Je suis étudiant en Licence 2 Systèmes, Réseaux et Télécommunications
           à l'École Supérieure Polytechnique de Dakar, certifié Huawei HCIA-Datacom.
         </p>
         <div class="boutons">
-          <a class="bouton" href="#projets">Voir mes projets</a>
-          <a class="bouton bouton-clair" href="#contact">Me contacter</a>
+          <a class="bouton" href="#projets" data-en="See my projects">Voir mes projets</a>
+          <a class="bouton bouton-clair" href="#contact" data-en="Contact me">Me contacter</a>
         </div>
       </div>
 
@@ -79,15 +87,15 @@
           <g class="appareil pc10"><rect x="50" y="277" width="90" height="46" rx="8"/><text x="95" y="306">PC1</text></g>
           <g class="appareil pc20"><rect x="300" y="277" width="90" height="46" rx="8"/><text x="345" y="306">PC2</text></g>
           <!-- Les légendes -->
-          <g class="legende"><text x="272" y="47">Routeur</text><text x="272" y="68">(passerelle)</text><text x="238" y="120">Trunk 802.1Q</text><text x="95" y="350" text-anchor="middle">VLAN 10</text><text x="345" y="350" text-anchor="middle">VLAN 20</text></g>
+          <g class="legende"><text x="272" y="47" data-en="Router">Routeur</text><text x="272" y="68" data-en="(gateway)">(passerelle)</text><text x="238" y="120">Trunk 802.1Q</text><text x="95" y="350" text-anchor="middle">VLAN 10</text><text x="345" y="350" text-anchor="middle">VLAN 20</text></g>
           <!-- Le paquet qui se déplace -->
           <circle id="paquet" r="11"/>
         </svg>
         <figcaption>
-          <p id="message" role="status">PC1 veut joindre PC2, mais ils sont dans deux VLAN différents.</p>
+          <p id="message" role="status" data-en="PC1 wants to reach PC2, but they are in two different VLANs.">PC1 veut joindre PC2, mais ils sont dans deux VLAN différents.</p>
           <div class="demo-actions">
-            <button class="bouton" id="envoyer" type="button">Envoyer un paquet</button>
-            <label><input type="checkbox" id="acl"> Bloquer avec une ACL</label>
+            <button class="bouton" id="envoyer" type="button" data-en="Send a packet">Envoyer un paquet</button>
+            <label><input type="checkbox" id="acl"> <span data-en="Block with an ACL">Bloquer avec une ACL</span></label>
           </div>
         </figcaption>
       </figure>
@@ -95,48 +103,48 @@
 
     <!-- ===== PARCOURS : un <li> = une ligne. Le plus récent en premier. ===== -->
     <section id="parcours">
-      <h2>Parcours</h2>
+      <h2 data-en="Background">Parcours</h2>
 
-      <h3>Expériences Professionelles</h3>
+      <h3 data-en="Work experience">Expériences professionnelles</h3>
       <ul class="lignes">
         <li>
-          <span class="date">3 mois</span>
+          <span class="date" data-en="3 months">3 mois</span>
           <div>
-            <h4>Stage à la Sonatel</h4>
-            <p>Attestation de stage obtenue.</p>
+            <h4 data-en="Internship at Sonatel">Stage à la Sonatel</h4>
+            <p data-en="Internship certificate received.">Attestation de stage obtenue.</p>
             <!-- À COMPLÉTER : remplacez « 3 mois » par les dates, puis ajoutez
                  un paragraphe <p> avec votre service et vos missions. -->
           </div>
         </li>
       </ul>
 
-      <h3>Formations et certifications</h3>
+      <h3 data-en="Education and certification">Formations et certifications</h3>
       <ul class="lignes">
         <li>
           <span class="date">2026-2027</span>
           <div>
-            <h4>Licence 2 Systèmes, Réseaux et Télécommunications</h4>
-            <p>École Supérieure Polytechnique de Dakar (ESP/UCAD), en cours.</p>
+            <h4 data-en="Second year of a Bachelor's degree in Systems, Networks and Telecommunications">Licence 2 Systèmes, Réseaux et Télécommunications</h4>
+            <p data-en="École Supérieure Polytechnique de Dakar (ESP/UCAD), in progress.">École Supérieure Polytechnique de Dakar (ESP/UCAD), en cours.</p>
           </div>
         </li>
         <li>
           <span class="date">2025-2026</span>
           <div>
-            <h4>Certificat Huawei HCIA-Datacom V1</h4>
-            <p>Bases des réseaux d'entreprise : commutation, routage et sécurité.</p>
+            <h4 data-en="Huawei HCIA-Datacom V1 certificate">Certificat Huawei HCIA-Datacom V1</h4>
+            <p data-en="Enterprise networking fundamentals: switching, routing and security.">Bases des réseaux d'entreprise : commutation, routage et sécurité.</p>
           </div>
         </li>
         <li>
           <span class="date">2025-2026</span>
           <div>
-            <h4>Licence 1 Systèmes, Réseaux et Télécommunications</h4>
+            <h4 data-en="First year of a Bachelor's degree in Systems, Networks and Telecommunications">Licence 1 Systèmes, Réseaux et Télécommunications</h4>
             <p>École Supérieure Polytechnique de Dakar (ESP/UCAD).</p>
           </div>
         </li>
         <li>
           <span class="date">2024-2025</span>
           <div>
-            <h4>Baccalauréat scientifique, série S2</h4>
+            <h4 data-en="Baccalauréat (high school diploma), science track S2">Baccalauréat scientifique, série S2</h4>
             <p>Lycée Mixte de Kahone.</p>
           </div>
         </li>
@@ -145,76 +153,101 @@
 
     <!-- ===== COMPÉTENCES : <dt> = le domaine, <dd> = le détail ===== -->
     <section id="competences">
-      <h2>Compétences</h2>
+      <h2 data-en="Skills">Compétences</h2>
       <dl class="competences">
-        <div><dt>Réseaux</dt><dd>VLAN et routage inter-VLAN, Router-on-a-Stick, OSPF, ACL, adressage IP et subnetting, Eth-Trunk/LACP, sur Cisco et Huawei VRP</dd></div>
-        <div><dt>Systèmes</dt><dd>Linux (utilisateurs, permissions, SSH, processus, ligne de commande), Windows</dd></div>
-        <div><dt>Télécoms</dt><dd>VoIP avec Asterisk (SIP/PJSIP), Cisco CME, transmission numérique (échantillonnage, MIC/PCM, multiplexage TDM)</dd></div>
-        <div><dt>Débutant en Cybersécurité</dt><dd>Bases du test d'intrusion avec Nmap, méthodologie CTF sur TryHackMe</dd></div>
-        <div><dt>Outils</dt><dd>Cisco Packet Tracer, eNSP, VMware, VirtualBox, Word, Excel, PowerPoint, Outlook</dd></div>
-        <div><dt>Code et données</dt><dd>Langage C, MySQL</dd></div>
+        <div><dt data-en="Networking">Réseaux</dt><dd data-en="VLANs and inter-VLAN routing, router-on-a-stick, OSPF, ACLs, IP addressing and subnetting, Eth-Trunk/LACP, on Cisco and Huawei VRP">VLAN et routage inter-VLAN, Router-on-a-Stick, OSPF, ACL, adressage IP et subnetting, Eth-Trunk/LACP, sur Cisco et Huawei VRP</dd></div>
+        <div><dt data-en="Systems">Systèmes</dt><dd data-en="Linux (users, permissions, SSH, processes, command line), Windows">Linux (utilisateurs, permissions, SSH, processus, ligne de commande), Windows</dd></div>
+        <div><dt data-en="Telecoms">Télécoms</dt><dd data-en="VoIP with Asterisk (SIP/PJSIP), Cisco CME, digital transmission (sampling, PCM, TDM multiplexing)">VoIP avec Asterisk (SIP/PJSIP), Cisco CME, transmission numérique (échantillonnage, MIC/PCM, multiplexage TDM)</dd></div>
+        <div><dt data-en="Cybersecurity (beginner)">Débutant en Cybersécurité</dt><dd data-en="Penetration testing basics with Nmap, CTF methodology on TryHackMe">Bases du test d'intrusion avec Nmap, méthodologie CTF sur TryHackMe</dd></div>
+        <div><dt data-en="Tools">Outils</dt><dd>Cisco Packet Tracer, eNSP, VMware, VirtualBox, Word, Excel, PowerPoint, Outlook</dd></div>
+        <div><dt data-en="Code and data">Code et données</dt><dd data-en="C, MySQL">Langage C, MySQL</dd></div>
       </dl>
 
       <!-- À VÉRIFIER : ces notions ne viennent pas du CV. Supprimez celles que
            vous n'étudiez pas : on peut vous interroger dessus en entretien. -->
-      <h3>En cours d'apprentissage</h3>
+      <h3 data-en="Currently learning">En cours d'apprentissage</h3>
       <ul class="etiquettes">
-        <li>Analyse de trames avec Wireshark</li>
-        <li>Services DHCP et DNS</li>
+        <li data-en="Packet analysis with Wireshark">Analyse de trames avec Wireshark</li>
+        <li data-en="DHCP and DNS services">Services DHCP et DNS</li>
         <li>IPv6</li>
-        <li>Scripts Bash et Python</li>
-        <li>Git et GitHub</li>
-        <li>HTML et CSS</li>
+        <li data-en="Bash and Python scripting">Scripts Bash et Python</li>
+        <li data-en="Git and GitHub">Git et GitHub</li>
+        <li data-en="HTML and CSS">HTML et CSS</li>
       </ul>
 
-      <h3>Langues</h3>
-      <p>Français (très bon niveau), anglais (bon niveau, lu et écrit), wolof (lu, écrit et parlé), sérère (langue maternelle).</p>
+      <h3 data-en="Languages">Langues</h3>
+      <p data-en="French (very good), English (good, reading and writing), Wolof (read, written and spoken), Serer (native language).">Français (très bon niveau), anglais (bon niveau, lu et écrit), wolof (lu, écrit et parlé), sérère (langue maternelle).</p>
     </section>
 
     <!-- ===== PROJETS : pour en ajouter un, copiez un bloc <article> entier ===== -->
     <section id="projets">
-      <h2>Projets et travaux pratiques</h2>
+      <h2 data-en="Projects and lab work">Projets et travaux pratiques</h2>
       <div class="projets">
 
         <article>
-          <h3>Réseau d'entreprise segmenté et sécurisé</h3>
-          <p>Configuration d'un réseau d'entreprise sur simulateur : séparation des services en VLAN, routage entre eux et filtrage du trafic par ACL.</p>
-          <p class="outils">Cisco Packet Tracer, eNSP, VLAN, routage, ACL</p>
+          <h3 data-en="Segmented and secured enterprise network">Réseau d'entreprise segmenté et sécurisé</h3>
+          <p data-en="Configured an enterprise network in a simulator: departments separated into VLANs, routing between them and traffic filtering with ACLs.">Configuration d'un réseau d'entreprise sur simulateur : séparation des services en VLAN, routage entre eux et filtrage du trafic par ACL.</p>
+          <p class="outils" data-en="Cisco Packet Tracer, eNSP, VLANs, routing, ACLs">Cisco Packet Tracer, eNSP, VLAN, routage, ACL</p>
         </article>
 
         <article>
-          <h3>Serveur de téléphonie VoIP Asterisk</h3>
-          <p>Déploiement d'un serveur Asterisk sous Linux, création des extensions SIP, puis dépannage et résolution des incidents rencontrés.</p>
+          <h3 data-en="Asterisk VoIP server">Serveur de téléphonie VoIP Asterisk</h3>
+          <p data-en="Deployed an Asterisk server on Linux, created SIP extensions, then troubleshot and resolved the issues encountered.">Déploiement d'un serveur Asterisk sous Linux, création des extensions SIP, puis dépannage et résolution des incidents rencontrés.</p>
           <p class="outils">Linux, Asterisk, SIP/PJSIP</p>
         </article>
 
         <article>
-          <h3>Téléphonie IP avec Cisco CME</h3>
-          <p>Mise en place d'une solution où le routeur Cisco gère lui-même les téléphones IP, grâce à CallManager Express.</p>
-          <p class="outils">Cisco CME, téléphonie IP</p>
+          <h3 data-en="IP telephony with Cisco CME">Téléphonie IP avec Cisco CME</h3>
+          <p data-en="Set up a solution where the Cisco router manages the IP phones itself, using CallManager Express.">Mise en place d'une solution où le routeur Cisco gère lui-même les téléphones IP, grâce à CallManager Express.</p>
+          <p class="outils" data-en="Cisco CME, IP telephony">Cisco CME, téléphonie IP</p>
         </article>
 
         <article>
-          <h3>Administration d'un système Linux</h3>
-          <p>Gestion des droits d'accès, filtrage de fichiers et supervision des processus en ligne de commande.</p>
-          <p class="outils">Linux, permissions, processus</p>
+          <h3 data-en="Linux system administration">Administration d'un système Linux</h3>
+          <p data-en="Managed access rights, filtered files and monitored processes from the command line.">Gestion des droits d'accès, filtrage de fichiers et supervision des processus en ligne de commande.</p>
+          <p class="outils" data-en="Linux, permissions, processes">Linux, permissions, processus</p>
         </article>
 
+      </div>
+    </section>
+
+    <!-- ===== TERMINAL : les commandes et leurs réponses sont dans terminal.js ===== -->
+    <section id="terminal">
+      <h2>Terminal</h2>
+      <p data-en="Explore my profile and the network from the diagram above using the command line. This is a simulation: no command leaves this page.">Explorez mon profil et le réseau du schéma d'accueil en ligne de commande. C'est une simulation : aucune commande ne sort de cette page.</p>
+
+      <div class="terminal">
+        <div class="terminal-sortie" id="sortie" role="log" tabindex="0" aria-label="Réponses du terminal"></div>
+        <form id="ligne" autocomplete="off">
+          <label for="commande">pape@srt:~$</label>
+          <input id="commande" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Tapez help">
+          <button type="submit" data-en="Run">Exécuter</button>
+        </form>
+      </div>
+
+      <!-- Un clic sur un bouton lance la commande écrite dans data-commande -->
+      <div class="exemples" id="exemples">
+        <button type="button" data-commande="help">help</button>
+        <button type="button" data-commande="cat projets.txt">cat projets.txt</button>
+        <button type="button" data-commande="ping pc2">ping pc2</button>
+        <button type="button" data-commande="show vlan brief">show vlan brief</button>
+        <button type="button" data-commande="acl on">acl on</button>
+        <button type="button" data-commande="man ospf">man ospf</button>
       </div>
     </section>
 
     <!-- ===== CONTACT ===== -->
     <section class="contact" id="contact">
       <h2>Contact</h2>
-      <p>Un stage, un projet ou une question sur les réseaux ? Écrivez-moi.</p>
+      <p data-en="An internship, a project or a networking question? Write to me.">Un stage, un projet ou une question sur les réseaux ? Écrivez-moi.</p>
       <p><a class="email" href="mailto:papemade620@gmail.com">papemade620@gmail.com</a></p>
       <!-- GITHUB : mettez votre nom d'utilisateur à la place de VOTRE-NOM,
            puis supprimez la ligne qui ouvre et celle qui ferme le commentaire ci-dessous. -->
-      <p><a href="https://github.com/Ghost07-Ndour">Mon profil GitHub</a></p>
+      <p><a href="https://github.com/Ghost07-Ndour" data-en="My GitHub profile">Mon profil GitHub</a></p>
     </section>
 
   </main>
 
-  <footer>Pape Made Ndour, Dakar, Sénégal</footer>
+  <footer data-en="Pape Made Ndour, Dakar, Senegal">Pape Made Ndour, Dakar, Sénégal</footer>
 </body>
 </html>

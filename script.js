@@ -1,7 +1,6 @@
 // ==========================================================
-// script.js = LES ACTIONS du portfolio
-// Ce fichier anime le schéma réseau de l'accueil.
-// Sans lui, tout le reste du site fonctionne normalement.
+// script.js = LE SCHÉMA RÉSEAU ANIMÉ de l'accueil
+// Il utilise ecrire(), une fonction définie dans langue.js.
 // ==========================================================
 
 // 1. On récupère les éléments de la page grâce à leur id
@@ -10,20 +9,33 @@ const message = document.querySelector("#message");
 const bouton = document.querySelector("#envoyer");
 const acl = document.querySelector("#acl");
 
-// 2. Le trajet normal : une position (x, y) et une explication par étape
+// 2. Le trajet normal : une position (x, y) et une explication par étape,
+//    en français (fr) et en anglais (en)
 const trajet = [
-  { x: 95,  y: 300, texte: "PC1 (VLAN 10) prépare un paquet pour PC2. L'adresse est dans un autre réseau : il l'envoie à sa passerelle." },
-  { x: 220, y: 175, texte: "Le switch reçoit la trame. Il ne relie pas deux VLAN : il l'étiquette « VLAN 10 » et la transmet sur le trunk." },
-  { x: 220, y: 50,  texte: "R1 reçoit le paquet sur sa sous-interface VLAN 10, consulte sa table de routage et choisit le VLAN 20." },
-  { x: 220, y: 175, texte: "La trame redescend par le même câble, avec l'étiquette « VLAN 20 » cette fois." },
-  { x: 345, y: 300, texte: "PC2 reçoit le paquet. C'est le routage inter-VLAN en « Router-on-a-Stick »." }
+  { x: 95, y: 300,
+    fr: "PC1 (VLAN 10) prépare un paquet pour PC2. L'adresse est dans un autre réseau : il l'envoie à sa passerelle.",
+    en: "PC1 (VLAN 10) prepares a packet for PC2. The address is on another network, so it goes to the default gateway." },
+  { x: 220, y: 175,
+    fr: "Le switch reçoit la trame. Il ne relie pas deux VLAN : il l'étiquette « VLAN 10 » et la transmet sur le trunk.",
+    en: "The switch receives the frame. It does not connect two VLANs: it tags the frame “VLAN 10” and forwards it on the trunk." },
+  { x: 220, y: 50,
+    fr: "R1 reçoit le paquet sur sa sous-interface VLAN 10, consulte sa table de routage et choisit le VLAN 20.",
+    en: "R1 receives the packet on its VLAN 10 subinterface, checks its routing table and selects VLAN 20." },
+  { x: 220, y: 175,
+    fr: "La trame redescend par le même câble, avec l'étiquette « VLAN 20 » cette fois.",
+    en: "The frame comes back down the same cable, this time tagged “VLAN 20”." },
+  { x: 345, y: 300,
+    fr: "PC2 reçoit le paquet. C'est le routage inter-VLAN en « Router-on-a-Stick ».",
+    en: "PC2 receives the packet. This is inter-VLAN routing with a router-on-a-stick." }
 ];
 
 // 3. Le trajet avec une ACL : les deux premières étapes, puis le blocage
 const trajetBloque = [
   trajet[0],
   trajet[1],
-  { x: 220, y: 50, rejet: true, texte: "R1 applique son ACL : la règle « deny » correspond, le paquet est rejeté. PC2 ne reçoit rien." }
+  { x: 220, y: 50, rejet: true,
+    fr: "R1 applique son ACL : la règle « deny » correspond, le paquet est rejeté. PC2 ne reçoit rien.",
+    en: "R1 applies its ACL: the “deny” rule matches and the packet is dropped. PC2 receives nothing." }
 ];
 
 // 4. Une petite fonction pour attendre un certain temps (en millisecondes)
@@ -44,14 +56,14 @@ async function envoyerPaquet() {
 
   for (const etape of etapes) {
     paquet.style.transform = `translate(${etape.x}px, ${etape.y}px)`;
-    message.textContent = etape.texte;
+    ecrire(message, etape.fr, etape.en);
     if (etape.rejet) paquet.classList.add("rejete");
     await attendre(3200);               // le temps de lire l'explication
   }
 
   bouton.disabled = false;
   acl.disabled = false;
-  bouton.textContent = "Recommencer";
+  ecrire(bouton, "Recommencer", "Play again");
 }
 
 // 6. On écoute le clic sur le bouton

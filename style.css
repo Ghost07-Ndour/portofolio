@@ -63,15 +63,16 @@ section { max-width: 1120px; margin: 0 auto; padding: 72px 24px; }
   grid-template-columns: 1.05fr 1fr;
   gap: 56px;
   align-items: center;
+  padding-top: 40px;
 }
 .intro { font-size: 1.15rem; color: var(--gris); margin: 0; }
 
 .photo {
   position: relative; overflow: hidden;
-  width: 116px; height: 116px; border-radius: 50%;
+  width: 220px; height: 275px; border-radius: 18px;   /* taille de la photo : changez ces valeurs */
   display: grid; place-items: center;
   background: var(--encre); color: var(--blanc);
-  font-size: 2.1rem; font-weight: 800;
+  font-size: 3.6rem; font-weight: 800;
 }
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
@@ -130,6 +131,26 @@ section { max-width: 1120px; margin: 0 auto; padding: 72px 24px; }
 .projets p { margin: 12px 0 0; }
 .projets .outils { margin-top: auto; padding-top: 18px; color: var(--gris); font-size: .95rem; }
 
+/* ---------- LE TERMINAL ---------- */
+.terminal { margin-top: 24px; background: var(--encre); color: #e6edf9; border-radius: 14px; overflow: hidden; font-family: Consolas, "Liberation Mono", Menlo, monospace; }
+.terminal-sortie { height: 340px; overflow-y: auto; padding: 20px 24px; font-size: 15px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.terminal-sortie .saisie { margin-top: 12px; color: #ffb27d; }
+.terminal form { display: flex; align-items: center; gap: 10px; padding: 12px 24px; border-top: 1px solid #35466b; }
+.terminal label { color: #ffb27d; }
+.terminal input { flex: 1; min-width: 0; padding: 6px 0; border: 0; background: transparent; color: white; font: 16px Consolas, "Liberation Mono", Menlo, monospace; }
+.terminal input::placeholder { color: #a5b4d0; }
+.terminal button { padding: 7px 14px; border: 0; border-radius: 6px; background: #e6edf9; color: var(--encre); font: 600 15px "Schibsted Grotesk", system-ui, sans-serif; cursor: pointer; }
+.terminal :focus-visible { outline-color: #ffb27d; outline-offset: -2px; }
+.exemples { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.exemples button { padding: 8px 14px; border: 1px solid var(--trait); border-radius: 6px; background: var(--blanc); color: var(--encre); font: 15px Consolas, "Liberation Mono", Menlo, monospace; cursor: pointer; }
+.exemples button:hover { border-color: var(--encre); }
+
+/* ---------- LES BOUTONS FR / EN ---------- */
+.menu nav { margin-left: auto; }
+.langues { display: flex; gap: 4px; }
+.langues button { padding: 4px 10px; border: 1px solid var(--trait); border-radius: 6px; background: transparent; color: var(--encre); font: inherit; font-size: .9rem; cursor: pointer; }
+.langues button[aria-pressed="true"] { background: var(--encre); border-color: var(--encre); color: var(--blanc); }
+
 /* ---------- 9. LE CONTACT ET LE BAS DE PAGE ---------- */
 .contact p { margin: 0 0 12px; }
 .email { font-size: clamp(1.2rem, 4.5vw, 2rem); font-weight: 800; overflow-wrap: anywhere; }
@@ -140,7 +161,9 @@ footer { padding: 28px 24px; border-top: 1px solid var(--trait); color: var(--gr
 @media (max-width: 800px) {
   section { padding: 48px 20px; }
   .menu { position: static; padding: 12px 20px; }
-  .menu nav { width: 100%; gap: 0; justify-content: space-between; font-size: 1rem; }
+  .menu nav { order: 3; width: 100%; flex-wrap: wrap; gap: 0 6px; justify-content: space-between; font-size: .85rem; }
+  .terminal-sortie { padding: 16px; font-size: 13px; }
+  .terminal form { padding: 10px 16px; }
   .accueil, .projets { grid-template-columns: minmax(0, 1fr); }
   .accueil { gap: 36px; }
   .demo { padding: 16px; }
